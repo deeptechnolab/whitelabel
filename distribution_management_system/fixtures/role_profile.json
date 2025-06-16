@@ -1,0 +1,29 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-06-16 16:25:55.917052",
+  "name": "DMS",
+  "role_profile": "DMS",
+  "roles": [
+   {
+    "parent": "DMS",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "DMS Admin"
+   },
+   {
+    "parent": "DMS",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "DMS Super Admin"
+   },
+   {
+    "parent": "DMS",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "DMS User"
+   }
+  ]
+ }
+]

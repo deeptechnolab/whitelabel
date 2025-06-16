@@ -1,0 +1,44 @@
+[
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "mobile_user": 0,
+  "modified": "2025-06-16 12:32:07.531006",
+  "name": "DMS User",
+  "restrict_to_domain": null,
+  "role_name": "DMS User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "mobile_user": 0,
+  "modified": "2025-06-16 12:32:20.816780",
+  "name": "DMS Admin",
+  "restrict_to_domain": null,
+  "role_name": "DMS Admin",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "mobile_user": 0,
+  "modified": "2025-06-16 12:32:33.271344",
+  "name": "DMS Super Admin",
+  "restrict_to_domain": null,
+  "role_name": "DMS Super Admin",
+  "two_factor_auth": 0
+ }
+]

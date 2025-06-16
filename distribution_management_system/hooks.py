@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Sales Partner" : "public/js/salesPartner.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -242,3 +242,8 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures=[
+       {"dt": "Role", "filters": [["role_name", "in", ["DMS User", "DMS Admin","DMS Super Admin"]]]},
+       {"dt": "Role Profile", "filters": [["role_profile", "in", ["DMS"]]]},
+       {"dt": "Module Profile", "filters": [["module_profile_name", "in", ["DMS User", "DMS Admin","DMS Super Admin"]]]},
+]
