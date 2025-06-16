@@ -246,4 +246,5 @@ fixtures=[
        {"dt": "Role", "filters": [["role_name", "in", ["DMS User", "DMS Admin","DMS Super Admin"]]]},
        {"dt": "Role Profile", "filters": [["role_profile", "in", ["DMS"]]]},
        {"dt": "Module Profile", "filters": [["module_profile_name", "in", ["DMS User", "DMS Admin","DMS Super Admin"]]]},
+       {"dt": "Workspace", "filters": [["title", "in", ["Distributor"]]]},
 ]
