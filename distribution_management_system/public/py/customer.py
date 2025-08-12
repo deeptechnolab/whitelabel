@@ -7,7 +7,7 @@ def create_remote_user(doc, method):
         if not doc.custom_instance:
             frappe.throw("No instance selected for this customer")
 
-        instance_record = frappe.get_doc("Instances", doc.instance)
+        instance_record = frappe.get_doc("Instances", doc.custom_instance)
         instance_url = instance_record.instance.strip().rstrip("/") 
         secret_key = instance_record.get_password(
             "custom_instance_secret_key"
@@ -15,7 +15,7 @@ def create_remote_user(doc, method):
 
         if not instance_url or not secret_key:
             frappe.throw(
-                f"Instance URL or Secret Key not configured for {doc.instance}"
+                f"Instance URL or Secret Key not configured for {doc.custom_instance}"
             )
 
         # Prepare payload
@@ -33,10 +33,10 @@ def create_remote_user(doc, method):
         )
 
         response.raise_for_status()
-        frappe.msgprint(f"Remote user created successfully on {doc.instance}")
+        frappe.msgprint(f"Remote user created successfully on {doc.custom_instance}")
 
     except requests.exceptions.RequestException as e:
         frappe.log_error(
-            f"Sync failed for {doc.customer_name} -> {doc.instance}: {str(e)}"
+            f"Sync failed for {doc.customer_name} -> {doc.custom_instance}: {str(e)}"
         )
-        frappe.throw(f"Failed to sync with {doc.instance}: {str(e)}")
+        frappe.throw(f"Failed to sync with {doc.custom_instance}: {str(e)}")
