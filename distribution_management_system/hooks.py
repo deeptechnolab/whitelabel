@@ -147,7 +147,7 @@ doctype_js = {"Sales Partner" : "public/js/salesPartner.js"}
 
 doc_events = {
      "Customer": {
-          "validate" : "distribution_management_system.public.py.customer.create_remote_user"
+          "after_insert" : "distribution_management_system.public.py.customer.create_remote_user"
      }
 }
 
