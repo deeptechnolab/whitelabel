@@ -1,59 +1,42 @@
-import frappe, json, hmac, hashlib, requests, time, uuid
+import frappe
+import requests
 
 
-def on_customer_insert(doc, method):
-    instance_name = doc.get("custom_instance")
-    if not instance_name:
-        frappe.log_error(
-            f"No instance selected for Customer {doc.name}", "sync_customer"
-        )
-        return
-
+def create_remote_user(doc, method):
     try:
-        instance = frappe.get_doc("Instances", instance_name)
-    except Exception as e:
-        frappe.log_error(f"Instance fetch failed: {str(e)}", "sync_customer")
-        return
+        if not doc.custom_instance:
+            frappe.throw("No instance selected for this customer")
 
-    secret = instance.get_password("custom_instance_secret_key")
-    if not secret:
-        frappe.log_error(f"Secret missing on Instance {instance_name}", "sync_customer")
-        return
+        instance_record = frappe.get_doc("Instances", doc.instance)
+        instance_url = instance_record.instance.strip().rstrip("/") 
+        secret_key = instance_record.get_password(
+            "custom_instance_secret_key"
+        ) 
 
-    payload = {
-        "email": doc.custom_email or None,
-        "first_name": doc.customer_name,
-        "source_customer": doc.name,
-        "idempotency_key": doc.name,
-    }
+        if not instance_url or not secret_key:
+            frappe.throw(
+                f"Instance URL or Secret Key not configured for {doc.instance}"
+            )
 
-    body = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-    ts = str(int(time.time()))
-    signing_string = f"{instance_name}|{ts}|{body}"
-    signature = hmac.new(
-        secret.encode(), signing_string.encode(), hashlib.sha256
-    ).hexdigest()
+        # Prepare payload
+        payload = {
+            "customer_name": doc.customer_name,
+            "customer_email": doc.custom_email,
+            "instance_name": doc.custom_instance,
+            "secret_key": secret_key,
+        }
 
-    url = (
-        instance.instance.rstrip("/")
-        + "/api/method/distribution_management_system.public.py.api.create_user_from_remote"
-    )
-    headers = {
-        "Content-Type": "application/json",
-        "X-SYNC-SIGN": signature,
-        "X-SYNC-TS": ts,
-        "X-SYNC-INSTANCE": instance_name,
-    }
-
-    try:
-        resp = requests.post(
-            url, data=body.encode("utf-8"), headers=headers, timeout=10
+        response = requests.post(
+            f"{instance_url}/api/method/distribution_management_system.public.py.api.create_user_from_remote",
+            json=payload,
+            timeout=10,
         )
-        resp.raise_for_status()
-        frappe.logger().info(
-            f"Synced Customer {doc.name} -> {instance_name}: {resp.text}"
-        )
-    except Exception as e:
+
+        response.raise_for_status()
+        frappe.msgprint(f"Remote user created successfully on {doc.instance}")
+
+    except requests.exceptions.RequestException as e:
         frappe.log_error(
-            f"Sync failed for {doc.name} -> {instance_name}: {str(e)}", "sync_customer"
+            f"Sync failed for {doc.customer_name} -> {doc.instance}: {str(e)}"
         )
+        frappe.throw(f"Failed to sync with {doc.instance}: {str(e)}")

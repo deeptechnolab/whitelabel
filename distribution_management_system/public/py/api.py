@@ -1,62 +1,40 @@
-import frappe, json, hmac, hashlib, time
+import frappe
+from frappe import _
 
 
 @frappe.whitelist(allow_guest=True)
-def create_user_from_remote():
-    raw = frappe.local.request.get_data(as_text=True)
-    signature = frappe.local.request.headers.get("X-SYNC-SIGN")
-    ts = frappe.local.request.headers.get("X-SYNC-TS")
-    instance_name = frappe.local.request.headers.get("X-SYNC-INSTANCE")
-
-    if not all([signature, ts, instance_name]):
-        frappe.throw("Missing required headers", frappe.AuthenticationError)
-
+def create_user_from_remote(
+    customer_name,
+    customer_email,
+    secret_key=None,
+    instance_name=None,
+):
     try:
-        ts_int = int(ts)
-    except:
-        frappe.throw("Invalid timestamp", frappe.AuthenticationError)
+        if not instance_name:
+            frappe.throw(_("Instance Name is required"))
 
-    if abs(time.time() - ts_int) > 300:
-        frappe.throw(
-            "Request timestamp outside allowed window", frappe.AuthenticationError
+        instance_record = frappe.get_doc("Instances", instance_name)
+        correct_secret = instance_record.get_password("custom_instance_secret_key")
+
+        if secret_key != correct_secret:
+            frappe.throw(_("Invalid Secret Key"))
+
+        if frappe.db.exists("User", customer_email):
+            return {"status": "exists", "message": "User already exists"}
+
+        user = frappe.get_doc(
+            {
+                "doctype": "User",
+                "email": customer_email,
+                "first_name": customer_name,
+                "send_welcome_email": 0,
+                "enabled": 1,
+            }
         )
+        user.insert(ignore_permissions=True)
 
-    try:
-        instance = frappe.get_doc("Instances", instance_name)
-    except Exception:
-        frappe.throw("Instance not found", frappe.ValidationError)
+        return {"status": "success", "message": "User created successfully"}
 
-    secret = instance.get_password("custom_instance_secret_key")
-    if not secret:
-        frappe.throw("Secret not configured for instance", frappe.AuthenticationError)
-
-    expected = hmac.new(
-        secret.encode(), f"{instance_name}|{ts}|{raw}".encode(), hashlib.sha256
-    ).hexdigest()
-    if not hmac.compare_digest(expected, signature):
-        frappe.throw("Unauthorized", frappe.AuthenticationError)
-
-    data = json.loads(raw)
-    email = data.get("email")
-    if not email:
-        frappe.throw("email is required", frappe.ValidationError)
-
-    idempotency_key = (
-        data.get("idempotency_key") or data.get("source_customer") or email
-    )
-
-    if frappe.db.exists("User", email):
-        return {"status": "exists", "name": email}
-
-    user = frappe.get_doc(
-        {
-            "doctype": "User",
-            "email": email,
-            "first_name": data.get("first_name"),
-            "enabled": 1,
-        }
-    )
-
-    user.insert(ignore_permissions=True)  
-    frappe.db.commit()
-    return {"status": "created", "name": user.name}
+    except Exception as e:
+        frappe.log_error(f"User creation failed: {str(e)}", "Remote User Sync Error")
+        frappe.throw(_("User creation failed: {0}").format(str(e)))
