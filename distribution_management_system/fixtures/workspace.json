@@ -4,7 +4,7 @@
    {
     "chart_name": "Sales Order Trends",
     "label": "Sales Order Trends",
-    "parent": "Distributor",
+    "parent": "Distributorss",
     "parentfield": "charts",
     "parenttype": "Workspace"
    }
@@ -18,7 +18,7 @@
   "icon": "share-people",
   "indicator_color": "green",
   "is_hidden": 0,
-  "label": "Distributor",
+  "label": "Distributors",
   "links": [
    {
     "dependencies": null,
@@ -32,7 +32,7 @@
     "link_type": "DocType",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -50,7 +50,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -68,7 +68,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -86,7 +86,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -104,7 +104,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -122,7 +122,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -140,7 +140,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -158,7 +158,7 @@
     "link_type": "DocType",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -176,7 +176,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -194,7 +194,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -212,7 +212,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -230,7 +230,7 @@
     "link_type": "Report",
     "onboard": 0,
     "only_for": null,
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "links",
     "parenttype": "Workspace",
     "report_ref_doctype": "Sales Person",
@@ -239,82 +239,82 @@
   ],
   "modified": "2025-06-16 17:51:41.689497",
   "module": null,
-  "name": "Distributor",
+  "name": "Distributors",
   "number_cards": [
    {
     "label": "Cancelled Orders (This Month)",
     "number_card_name": "Cancelled Orders (This Month)",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Stock Value",
     "number_card_name": "Total Stock Value",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Sales Orders (Today)",
     "number_card_name": "Total Orders (Total)",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Outgoing Bills",
     "number_card_name": "Total Outgoing Bills",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Sales Orders (This Month)",
     "number_card_name": "Total Orders (This Month)",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Cancelled Sales Orders (Today)",
     "number_card_name": "Cancelled Orders (Today)",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Warehouses",
     "number_card_name": "Total Warehouses",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Incoming Bills",
     "number_card_name": "Total Incoming Bills",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Active Items",
     "number_card_name": "Total Active Items",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Incoming Payment",
     "number_card_name": "Total Incoming Payment",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    },
    {
     "label": "Total Outgoing Payment",
     "number_card_name": "Total Outgoing Payment",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
    }
@@ -334,7 +334,7 @@
     "kanban_board": null,
     "label": "Item",
     "link_to": "Item",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -351,7 +351,7 @@
     "kanban_board": null,
     "label": "Sales Order",
     "link_to": "Sales Order",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -368,7 +368,7 @@
     "kanban_board": null,
     "label": "Sales Invoice",
     "link_to": "Sales Invoice",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -385,7 +385,7 @@
     "kanban_board": null,
     "label": "Credit Note",
     "link_to": "Sales Invoice",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -402,7 +402,7 @@
     "kanban_board": null,
     "label": "Payable Cheque",
     "link_to": "Payable Cheque",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -419,7 +419,7 @@
     "kanban_board": null,
     "label": "Delivery Note",
     "link_to": "Delivery Note",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -436,7 +436,7 @@
     "kanban_board": null,
     "label": "Return Note",
     "link_to": "Sales Invoice",
-    "parent": "Distributor",
+    "parent": "Distributors",
     "parentfield": "shortcuts",
     "parenttype": "Workspace",
     "report_ref_doctype": null,
@@ -446,6 +446,6 @@
     "url": null
    }
   ],
-  "title": "Distributor"
+  "title": "Distributors"
  }
 ]
