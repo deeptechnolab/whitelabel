@@ -146,6 +146,7 @@ function instanceDialog (frm) {
 		size: 'medium',
 		primary_action_label: 'Sync',
 		primary_action (values) {
+			frappe.dom.freeze(__('Syncing distributor...'))
 			frappe.call({
 				method: 'distribution_management_system.utils.syncDistributor.syncDistributorOnServer',
 				args: {
@@ -166,12 +167,13 @@ function instanceDialog (frm) {
 						} else {
 							frappe.msgprint({
 								title: __('Info'),
-								message: JSON.stringify(
-									r.message || 'Sync finished but no response'
-								),
+								message: JSON.stringify('Sync finished but there are some issues'),
 								indicator: 'blue'
 							})
 						}
+						frappe.dom.unfreeze();
+						frm.set_value('status', 'Synced') 
+						frm.save() 
 					} else {
 						frappe.msgprint({
 							title: __('Error'),
