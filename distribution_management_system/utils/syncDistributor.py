@@ -1,10 +1,14 @@
 import frappe
-from distribution_management_system.utils.distributorServerConfig import createCompany
+from distribution_management_system.utils.distributorServerConfig import (
+    createCompany,
+    createUser,
+)
 
 
 @frappe.whitelist()
 def syncDistributorOnServer(**kwargs):
     createCompany(**kwargs)
+    createUser(**kwargs)
 
 
 @frappe.whitelist(allow_guest=True)
@@ -26,4 +30,18 @@ def create_company_as_guest(distributor_name, gstin=None, pan=None):
         return {"status": "success", "company": company.name}
     except Exception as e:
         frappe.log_error(frappe.get_traceback(), "Guest create company failed")
+        return {"status": "error", "message": str(e)}
+
+
+@frappe.whitelist(allow_guest=True)
+def create_user_as_guest(firstName=None, email=None):
+    try:
+        user = frappe.get_doc(
+            {"doctype": "User", "email": email, "first_name": firstName}
+        )
+        user.insert(ignore_permissions=True)
+        frappe.db.commit()
+        return {"status": "success", "user": user.name}
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Guest create user failed")
         return {"status": "error", "message": str(e)}

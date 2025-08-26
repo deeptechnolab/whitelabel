@@ -152,7 +152,8 @@ function instanceDialog (frm) {
 					...values,
 					distributor_name: frm.doc.distributor_name,
 					gstin: frm.doc.gstin,
-					pan: frm.doc.pan
+					pan: frm.doc.pan,
+					leadId: frm.doc.id
 				}
 			})
 			d.hide()
