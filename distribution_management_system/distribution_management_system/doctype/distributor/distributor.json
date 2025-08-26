@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-18 14:22:43.952219",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details_section",
+  "from_doctype",
+  "id",
+  "distributor_name",
+  "is_group",
+  "parent_distributor",
+  "column_break_ojja",
+  "territory",
+  "territory_type",
+  "distributor_type",
+  "old_parent",
+  "gst_section",
+  "gstin",
+  "pan",
+  "column_break_mmcj",
+  "gst_category",
+  "address_and_contact_section",
+  "address_html",
+  "add_address",
+  "column_break_iqmf",
+  "contact_html",
+  "add_contact",
+  "lft",
+  "rgt"
+ ],
+ "fields": [
+  {
+   "fieldname": "distributor_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fetch_from": "territory.custom_territory_type",
+   "fieldname": "territory_type",
+   "fieldtype": "Link",
+   "label": "Territory Type",
+   "options": "Territory Type"
+  },
+  {
+   "fieldname": "column_break_ojja",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "from_doctype",
+   "fieldtype": "Select",
+   "label": "From",
+   "options": "Lead",
+   "read_only": 1
+  },
+  {
+   "fieldname": "id",
+   "fieldtype": "Dynamic Link",
+   "label": "ID",
+   "options": "from_doctype"
+  },
+  {
+   "fieldname": "distributor_type",
+   "fieldtype": "Link",
+   "label": "Distributor Type ",
+   "link_filters": "[\n  [\"Customer Group\", \"custom_is_distributor\", \"is\", \"set\"]\n]\n",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "gstin",
+   "fieldtype": "Autocomplete",
+   "label": "GSTIN / UIN"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "label": "PAN",
+   "read_only_depends_on": "eval: doc.gstin"
+  },
+  {
+   "fieldname": "gst_section",
+   "fieldtype": "Section Break",
+   "label": "GST"
+  },
+  {
+   "fieldname": "column_break_mmcj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gst_category",
+   "fieldtype": "Select",
+   "label": "GST Category",
+   "options": "Unregistered\nRegistered Regular\nRegistered Composition\nSEZ\nOverseas\nDeemed Export\nUIN Holders\nTax Deductor\nTax Collector\nInput Service Distributor"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "address_and_contact_section",
+   "fieldtype": "Section Break",
+   "label": "Address and Contact"
+  },
+  {
+   "fieldname": "address_html",
+   "fieldtype": "HTML",
+   "label": "Address HTML"
+  },
+  {
+   "depends_on": "eval:!doc.__unsaved",
+   "fieldname": "add_address",
+   "fieldtype": "Button",
+   "label": "Add Address"
+  },
+  {
+   "fieldname": "column_break_iqmf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_html",
+   "fieldtype": "HTML",
+   "label": "Contact HTML"
+  },
+  {
+   "depends_on": "eval:!doc.__unsaved",
+   "fieldname": "add_contact",
+   "fieldtype": "Button",
+   "label": "Add Contact"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "Distributor"
+  },
+  {
+   "fieldname": "parent_distributor",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Distributor",
+   "options": "Distributor"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2025-08-21 11:43:11.633006",
+ "modified_by": "Administrator",
+ "module": "Distribution Management System",
+ "name": "Distributor",
+ "naming_rule": "By script",
+ "nsm_parent_field": "parent_distributor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
