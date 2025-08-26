@@ -7,8 +7,15 @@ from distribution_management_system.utils.distributorServerConfig import (
 
 @frappe.whitelist()
 def syncDistributorOnServer(**kwargs):
-    createCompany(**kwargs)
-    createUser(**kwargs)
+    company_res = createCompany(**kwargs)
+    user_res = createUser(**kwargs)
+
+    return {
+        "status": "success" if company_res.get("status") == "success" and user_res.get("status") == "success" else "error",
+        "company": company_res,
+        "user": user_res
+    }
+
 
 
 @frappe.whitelist(allow_guest=True)

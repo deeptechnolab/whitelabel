@@ -147,13 +147,46 @@ function instanceDialog (frm) {
 		primary_action_label: 'Sync',
 		primary_action (values) {
 			frappe.call({
-				method: "distribution_management_system.utils.syncDistributor.syncDistributorOnServer",
+				method: 'distribution_management_system.utils.syncDistributor.syncDistributorOnServer',
 				args: {
 					...values,
 					distributor_name: frm.doc.distributor_name,
 					gstin: frm.doc.gstin,
 					pan: frm.doc.pan,
 					leadId: frm.doc.id
+				},
+				callback: function (r) {
+					if (!r.exc) {
+						if (r.message && r.message.status === 'success') {
+							frappe.msgprint({
+								title: __('Success'),
+								message: __('Distributor synced successfully.'),
+								indicator: 'green'
+							})
+						} else {
+							frappe.msgprint({
+								title: __('Info'),
+								message: JSON.stringify(
+									r.message || 'Sync finished but no response'
+								),
+								indicator: 'blue'
+							})
+						}
+					} else {
+						frappe.msgprint({
+							title: __('Error'),
+							message: __('An error occurred while syncing distributor.'),
+							indicator: 'red'
+						})
+					}
+				},
+				error: function (err) {
+					frappe.msgprint({
+						title: __('Request Failed'),
+						message: __('Could not connect to server. Check console for details.'),
+						indicator: 'red'
+					})
+					console.error(err)
 				}
 			})
 			d.hide()
