@@ -21,8 +21,8 @@ def createUser(**kwargs):
     url = f"{kwargs['instance_url']}/api/method/distribution_management_system.utils.syncDistributor.create_user_as_guest"
 
     payload = {
-        "firstName": frappe.db.get_value("Lead", kwargs.leadId, "first_name"),
-        "email": kwargs.email_id,
+        "firstName": frappe.db.get_value("Lead", kwargs.get("leadId"), "first_name"),
+        "email": kwargs.get("email_id"),
     }
 
     try:
