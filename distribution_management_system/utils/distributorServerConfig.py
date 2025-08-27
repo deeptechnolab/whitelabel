@@ -30,3 +30,15 @@ def createUser(**kwargs):
         return response.json()
     except Exception as e:
         return {"status": "error", "message": str(e)}
+
+
+def mapEmployees(**kwargs):
+    url = f"{kwargs['instance_url']}/api/method/distribution_management_system.utils.syncDistributor.mapEmployeeAndUsers"
+
+    payload = {"recordId": kwargs.get("recordId")}
+
+    try:
+        response = requests.post(url, json=payload)
+        return response.json()
+    except Exception as e:
+        return {"status": "error", "message": str(e)}

@@ -3,7 +3,8 @@
 
 frappe.ui.form.on('Distributor', {
 	refresh (frm) {
-		if (!frm.doc.__unsaved) {
+		if (frm.doc.status !== 'Synced') {
+			frm.set_intro(__('This distributor hasn`t been synced to any instance!'))
 			frm.add_custom_button(
 				__('Sync Distributor'),
 				function () {
@@ -11,6 +12,8 @@ frappe.ui.form.on('Distributor', {
 				},
 				__('Actions')
 			)
+		} else {
+			frm.set_intro(__('This distributor has been synced!'))
 		}
 	},
 	gstin (frm) {
@@ -101,52 +104,53 @@ function load_contact_card (frm) {
 	})
 }
 
-// Instance  details dialog
+// Instance Details Dialog
 function instanceDialog (frm) {
-	let d = new frappe.ui.Dialog({
-		title: 'Server Config',
+	const d = new frappe.ui.Dialog({
+		title: __('Server Config'),
+		size: 'medium',
 		fields: [
 			{
-				label: 'Company Name',
+				label: __('Company Name'),
 				fieldname: 'company_name',
 				fieldtype: 'Data',
 				default: frm.doc.distributor_name,
 				read_only: 1
 			},
 			{
-				label: 'Email Id',
+				label: __('Email Id'),
 				fieldname: 'email_id',
 				fieldtype: 'Data',
 				read_only: 1
 			},
 			{
-				label: 'Server',
+				label: __('Server'),
 				fieldname: 'server',
 				fieldtype: 'Link',
 				options: 'Instances',
 				reqd: 1,
-				onchange: function () {
-					let server = d.get_value('server')
-					if (server) {
-						frappe.db.get_value('Instances', server, 'instance').then(r => {
-							if (r.message) {
-								d.set_value('instance_url', r.message.instance)
-							}
-						})
-					}
+				onchange: () => {
+					const server = d.get_value('server')
+					if (!server) return
+
+					frappe.db.get_value('Instances', server, 'instance').then(r => {
+						if (r.message) {
+							d.set_value('instance_url', r.message.instance)
+						}
+					})
 				}
 			},
 			{
-				label: 'Instance URL',
+				label: __('Instance URL'),
 				fieldname: 'instance_url',
 				fieldtype: 'Data',
 				read_only: 1
 			}
 		],
-		size: 'medium',
-		primary_action_label: 'Sync',
-		primary_action (values) {
+		primary_action_label: __('Sync'),
+		primary_action: values => {
 			frappe.dom.freeze(__('Syncing distributor...'))
+
 			frappe.call({
 				method: 'distribution_management_system.utils.syncDistributor.syncDistributorOnServer',
 				args: {
@@ -154,35 +158,40 @@ function instanceDialog (frm) {
 					distributor_name: frm.doc.distributor_name,
 					gstin: frm.doc.gstin,
 					pan: frm.doc.pan,
-					leadId: frm.doc.id
+					leadId: frm.doc.id,
+					recordId: frm.doc.name
 				},
-				callback: function (r) {
-					if (!r.exc) {
-						if (r.message && r.message.status === 'success') {
-							frappe.msgprint({
-								title: __('Success'),
-								message: __('Distributor synced successfully.'),
-								indicator: 'green'
-							})
-						} else {
-							frappe.msgprint({
-								title: __('Info'),
-								message: JSON.stringify('Sync finished but there are some issues'),
-								indicator: 'blue'
-							})
-						}
-						frappe.dom.unfreeze();
-						frm.set_value('status', 'Synced') 
-						frm.save() 
-					} else {
+				callback: r => {
+					frappe.dom.unfreeze()
+					d.hide()
+
+					if (r.exc) {
 						frappe.msgprint({
 							title: __('Error'),
 							message: __('An error occurred while syncing distributor.'),
 							indicator: 'red'
 						})
+						return
+					}
+
+					if (r.message?.status === 'success') {
+						frappe.msgprint({
+							title: __('Success'),
+							message: __('Distributor synced successfully.'),
+							indicator: 'green'
+						})
+						frm.set_value('status', 'Synced')
+						frm.save()
+					} else {
+						frappe.msgprint({
+							title: __('Info'),
+							message: __('Sync finished but there are some issues'),
+							indicator: 'blue'
+						})
 					}
 				},
-				error: function (err) {
+				error: err => {
+					frappe.dom.unfreeze()
 					frappe.msgprint({
 						title: __('Request Failed'),
 						message: __('Could not connect to server. Check console for details.'),
@@ -191,13 +200,41 @@ function instanceDialog (frm) {
 					console.error(err)
 				}
 			})
-			d.hide()
 		}
 	})
+
+	// Fetch Email Id
 	frappe.db.get_value('Lead', frm.doc.id, 'email_id').then(r => {
 		if (r.message) {
 			d.set_value('email_id', r.message.email_id)
+			addEditableIcon(d.fields_dict.email_id.$input_wrapper[0], d)
 		}
 	})
+
 	d.show()
+}
+
+// Email Id UI
+function addEditableIcon (wrapper, d) {
+	if (!wrapper) return
+
+	wrapper.classList.add('position-relative')
+
+	const pencilIcon = document.createElement('span')
+	pencilIcon.innerHTML = '<i class="fa fa-pencil"></i>'
+	Object.assign(pencilIcon.style, {
+		position: 'absolute',
+		right: '10px',
+		top: '50%',
+		transform: 'translateY(-50%)',
+		cursor: 'pointer'
+	})
+
+	pencilIcon.addEventListener('click', () => {
+		const emailField = d.get_field('email_id')
+		emailField.df.read_only = !emailField.df.read_only
+		emailField.refresh()
+	})
+
+	wrapper.appendChild(pencilIcon)
 }

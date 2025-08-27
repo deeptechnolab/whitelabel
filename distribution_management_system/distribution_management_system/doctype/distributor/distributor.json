@@ -29,7 +29,9 @@
   "contact_html",
   "add_contact",
   "lft",
-  "rgt"
+  "rgt",
+  "employees_tab",
+  "employees"
  ],
  "fields": [
   {
@@ -177,15 +179,24 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Desynced\nSynced",
-   "read_only": 1
+   "options": "Desynced\nSynced"
+  },
+  {
+   "fieldname": "employees_tab",
+   "fieldtype": "Tab Break",
+   "label": "Employees"
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Table",
+   "options": "Distributor Employee"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2025-08-26 15:22:27.392194",
+ "modified": "2025-08-27 11:31:23.317688",
  "modified_by": "Administrator",
  "module": "Distribution Management System",
  "name": "Distributor",
@@ -209,5 +220,14 @@
  "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [
+  {
+   "color": "Green",
+   "title": "Synced"
+  },
+  {
+   "color": "Red",
+   "title": "Desynced"
+  }
+ ]
 }
