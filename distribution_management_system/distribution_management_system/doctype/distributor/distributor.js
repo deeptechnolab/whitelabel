@@ -5,16 +5,16 @@ frappe.ui.form.on('Distributor', {
 	refresh (frm) {
 		if (frm.doc.status !== 'Synced') {
 			frm.set_intro(__('This distributor hasn`t been synced to any instance!'))
-			frm.add_custom_button(
-				__('Sync Distributor'),
-				function () {
-					instanceDialog(frm)
-				},
-				__('Actions')
-			)
 		} else {
 			frm.set_intro(__('This distributor has been synced!'))
 		}
+		frm.add_custom_button(
+			__('Sync Distributor'),
+			function () {
+				instanceDialog(frm)
+			},
+			__('Actions')
+		)
 	},
 	gstin (frm) {
 		india_compliance.set_gstin_status(frm.get_field('gstin'))
@@ -188,6 +188,8 @@ function instanceDialog (frm) {
 							message: __('Sync finished but there are some issues'),
 							indicator: 'blue'
 						})
+						frm.set_value('status', 'Synced')
+						frm.save()
 					}
 				},
 				error: err => {

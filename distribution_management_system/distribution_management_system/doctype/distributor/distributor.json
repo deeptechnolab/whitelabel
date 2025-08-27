@@ -37,6 +37,7 @@
   {
    "fieldname": "distributor_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Name"
   },
   {
@@ -72,12 +73,14 @@
   {
    "fieldname": "id",
    "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
    "label": "ID",
    "options": "from_doctype"
   },
   {
    "fieldname": "distributor_type",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Distributor Type ",
    "link_filters": "[\n  [\"Customer Group\", \"custom_is_distributor\", \"is\", \"set\"]\n]\n",
    "options": "Customer Group"
@@ -179,7 +182,8 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Desynced\nSynced"
+   "options": "Desynced\nSynced",
+   "read_only": 1
   },
   {
    "fieldname": "employees_tab",
@@ -196,7 +200,7 @@
  "index_web_pages_for_search": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2025-08-27 11:31:23.317688",
+ "modified": "2025-08-27 16:19:28.582354",
  "modified_by": "Administrator",
  "module": "Distribution Management System",
  "name": "Distributor",
