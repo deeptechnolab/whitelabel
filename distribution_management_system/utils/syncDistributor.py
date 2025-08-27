@@ -8,19 +8,35 @@ from distribution_management_system.utils.distributorServerConfig import (
 
 @frappe.whitelist()
 def syncDistributorOnServer(**kwargs):
-    company_res = createCompany(**kwargs)
-    user_res = createUser(**kwargs)
-    employee_res = mapEmployees(**kwargs)
+    try:
+        frappe.publish_realtime("sync_progress", {"step": "company", "status": "started"})
+        company_res = createCompany(**kwargs)
+        frappe.publish_realtime("sync_progress", {"step": "company", "status": company_res.get("status")})
 
-    return {
-        "status": (
+        frappe.publish_realtime("sync_progress", {"step": "user", "status": "started"})
+        user_res = createUser(**kwargs)
+        frappe.publish_realtime("sync_progress", {"step": "user", "status": user_res.get("status")})
+
+        frappe.publish_realtime("sync_progress", {"step": "employees", "status": "started"})
+        employee_res = mapEmployees(**kwargs)
+        frappe.publish_realtime("sync_progress", {"step": "employees", "status": employee_res.get("status")})
+
+        overall_status = (
             "success"
             if company_res.get("status") == "success"
-            and user_res.get("status") == "success" 
+            and user_res.get("status") == "success"
             and employee_res.get("status") == "success"
             else "error"
         )
-    }
+
+        frappe.publish_realtime("sync_progress", {"step": "done", "status": overall_status})
+
+        return {"status": overall_status}
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Sync Distributor Error")
+        frappe.publish_realtime("sync_progress", {"step": "error", "message": str(e)})
+        return {"status": "error", "message": str(e)}
 
 
 @frappe.whitelist(allow_guest=True)

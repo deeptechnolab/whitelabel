@@ -15,6 +15,29 @@ frappe.ui.form.on('Distributor', {
 		} else {
 			frm.set_intro(__('This distributor has been synced!'))
 		}
+
+		// Realtime listener for progress
+		frappe.realtime.on('sync_progress', data => {
+			if (!data) return
+
+			// Example: Show progress updates
+			if (data.status === 'started') {
+				frappe.show_alert({
+					message: `Started syncing ${data.step}...`,
+					indicator: 'blue'
+				})
+			} else if (data.status === 'success') {
+				frappe.show_alert({
+					message: `${data.step} synced successfully ✅`,
+					indicator: 'green'
+				})
+			} else if (data.status === 'error') {
+				frappe.show_alert({
+					message: `Error in ${data.step}: ${data.message}`,
+					indicator: 'red'
+				})
+			}
+		})
 	},
 	gstin (frm) {
 		india_compliance.set_gstin_status(frm.get_field('gstin'))
@@ -164,31 +187,6 @@ function instanceDialog (frm) {
 				callback: r => {
 					frappe.dom.unfreeze()
 					d.hide()
-
-					if (r.exc) {
-						frappe.msgprint({
-							title: __('Error'),
-							message: __('An error occurred while syncing distributor.'),
-							indicator: 'red'
-						})
-						return
-					}
-
-					if (r.message?.status === 'success') {
-						frappe.msgprint({
-							title: __('Success'),
-							message: __('Distributor synced successfully.'),
-							indicator: 'green'
-						})
-						frm.set_value('status', 'Synced')
-						frm.save()
-					} else {
-						frappe.msgprint({
-							title: __('Info'),
-							message: __('Sync finished but there are some issues'),
-							indicator: 'blue'
-						})
-					}
 				},
 				error: err => {
 					frappe.dom.unfreeze()
